@@ -4,7 +4,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0"
+      version = "~> 3.70.0"
     }
     docker = {
       source  = "kreuzwerker/docker"
@@ -20,6 +20,7 @@ terraform {
 # Configure Azure Provider
 provider "azurerm" {
   features {}
+  skip_provider_registration = true
 }
 
 # Add a random acr_suffix to the acr name to make it globally unique.
@@ -121,18 +122,28 @@ resource "azurerm_container_app" "main" {
       name   = "main"
       image  = docker_registry_image.app.name
       cpu    = 1.0
-      memory = "2.0Gi"
+      memory = "2Gi"
 
-      env {
-        name  = "OPENAI_API_KEY"
+      secret {
+        name  = "openai-api-key"
         value = var.openai_api_key
       }
 
-      env {
-        name  = "SEMGREP_APP_TOKEN"
+      secret {
+        name  = "semgrep-app-token"
         value = var.semgrep_app_token
       }
 
+      env {
+        name        = "OPENAI_API_KEY"
+        secret_name = "openai-api-key"
+      }
+
+      env {
+        name        = "SEMGREP_APP_TOKEN"
+        secret_name = "semgrep-app-token"
+      }
+      
       env {
         name  = "ENVIRONMENT"
         value = "production"

@@ -1,0 +1,12 @@
+Microsoft.Resources
+Microsoft.ContainerRegistry
+Microsoft.Web
+Microsoft.App
+Microsoft.OperationalInsights
+Microsoft.Insights
+Microsoft.Network
+Microsoft.Compute
+Microsoft.KeyVault        (required indirectly by Container Apps)
+Microsoft.EventGrid       (Container Apps uses it internally)
+Microsoft.OperationalInsights
+Microsoft.OperationsManagement
